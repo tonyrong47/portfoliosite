@@ -1,1208 +1,318 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
-
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Backend Developer | Advanced Portfolio</title>
-    <meta name="description"
-        content="Advanced Backend Developer specializing in Java, Node.js, microservices, and scalable database solutions">
-
-    <!-- Preload critical resources -->
-    <link rel="preload"
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
-        as="style">
-    <link rel="preload" href="assets/css/main.css" as="style">
-    <!-- Replace the existing Three.js script with these -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-
-    <!-- Stylesheets -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
-    <link rel="stylesheet" href="assets/css/main.css">
-    <link rel="stylesheet" href="assets/css/terminal.css">
-    <link rel="stylesheet" href="assets/css/components.css">
-
-    <!-- Three.js for 3D visualizations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <title>Your Name - Backend Developer</title>
+    <meta name="description" content="Experienced Backend Developer specializing in Java, Node.js, and database technologies">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
-    <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
-        <div class="loading-content">
-            <div class="loading-terminal">
-                <div class="terminal-header">
-                    <div class="terminal-controls">
-                        <span class="control close"></span>
-                        <span class="control minimize"></span>
-                        <span class="control maximize"></span>
-                    </div>
-                    <div class="terminal-title">Initializing Portfolio...</div>
-                </div>
-                <div class="terminal-body">
-                    <div class="loading-text">
-                        <span>$ npm run start-portfolio</span>
-                        <div class="loading-dots">
-                            <span class="dot">.</span>
-                            <span class="dot">.</span>
-                            <span class="dot">.</span>
-                        </div>
-                    </div>
-                    <div class="loading-progress">
-                        <div class="progress-bar"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- Navigation -->
-    <nav class="navbar" id="navbar">
+    <nav class="navbar">
         <div class="nav-container">
-            <div class="nav-brand">
-                <div class="brand-icon">
-                    <i class="fas fa-terminal"></i>
-                </div>
-                <span class="brand-text">
-                    <span class="brand-name">Backend</span>
-                    <span class="brand-suffix">.dev</span>
-                </span>
+            <div class="nav-logo">
+                <i class="fas fa-code"></i>
+                <span>Backend Dev</span>
             </div>
-
-            <ul class="nav-menu" id="nav-menu">
-
-                <li><a href="#home" data-section="home">Home</a></li>
-                <li><a href="#about" data-section="about">About</a></li>
-                <li><a href="#education" data-section="education">Education</a></li>
-                <li><a href="#experience" data-section="experience">Experience</a></li>
-                <li><a href="#skills" data-section="skills">Skills</a></li>
-                <li><a href="#projects" data-section="projects">Projects</a></li>
-                <li><a href="#terminal" data-section="terminal">Terminal</a></li>
-                <li><a href="#contact" data-section="contact">Contact</a></li>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
-
-            <div class="nav-controls">
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-                    <i class="fas fa-sun light-icon"></i>
-                    <i class="fas fa-moon dark-icon"></i>
-                </button>
-                <button class="hamburger" id="hamburger" aria-label="Menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
     <section id="home" class="hero">
-        <div class="hero-background">
-            <div class="matrix-rain" id="matrix-rain"></div>
-            <div class="floating-code">
-                <div class="code-snippet" data-delay="0">@RestController</div>
-                <div class="code-snippet" data-delay="1000">app.listen(3000)</div>
-                <div class="code-snippet" data-delay="2000">SELECT * FROM users</div>
-                <div class="code-snippet" data-delay="3000">docker run -p 8080</div>
-            </div>
-        </div>
-
         <div class="hero-content">
-            <div class="hero-terminal">
-                <div class="terminal-window">
-                    <div class="terminal-header">
-                        <div class="terminal-controls">
-                            <span class="control close"></span>
-                            <span class="control minimize"></span>
-                            <span class="control maximize"></span>
-                        </div>
-                        <div class="terminal-title">~/portfolio</div>
+            <div class="hero-text">
+                <h1>Hello, I'm <span class="highlight">Your Name</span></h1>
+                <h2>Backend Developer</h2>
+                <p class="hero-description">
+                    Passionate about building scalable, high-performance server-side applications 
+                    using Java, Node.js, and modern database technologies. I create robust APIs 
+                    and backend systems that power amazing user experiences.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        View My Work
+                    </a>
+                    <a href="/resume.pdf" class="btn btn-secondary" target="_blank">
+                        <i class="fas fa-download"></i>
+                        Download Resume
+                    </a>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com/yourusername" target="_blank" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="mailto:your.email@example.com" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="code-animation">
+                    <div class="code-line">
+                        <span class="code-keyword">public class</span>
+                        <span class="code-class">BackendDeveloper</span>
+                        <span class="code-bracket">{</span>
                     </div>
-                    <div class="terminal-body">
-                        <div class="command-line">
-                            <span class="prompt">$</span>
-                            <span class="command typing-text" data-text="whoami"></span>
-                        </div>
-                        <div class="output" id="hero-output">
-                            <div class="output-line">
-                                <span class="key">Name:</span>
-                                <span class="value">Senior Backend Developer</span>
-                            </div>
-                            <div class="output-line">
-                                <span class="key">Specialization:</span>
-                                <span class="value">Java | Node.js | Databases | Cloud</span>
-                            </div>
-                            <div class="output-line">
-                                <span class="key">Experience:</span>
-                                <span class="value">5+ years building scalable systems</span>
-                            </div>
-                            <div class="output-line">
-                                <span class="key">Status:</span>
-                                <span class="value status-available">Available for opportunities</span>
-                            </div>
-                        </div>
-                        <div class="command-line">
-                            <span class="prompt">$</span>
-                            <span class="cursor blinking">_</span>
-                        </div>
+                    <div class="code-line">
+                        <span class="code-indent">    </span>
+                        <span class="code-keyword">private</span>
+                        <span class="code-type">String[]</span>
+                        <span class="code-variable">skills</span>
+                        <span class="code-operator">=</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="code-indent">        </span>
+                        <span class="code-bracket">{</span>
+                        <span class="code-string">"Java"</span>
+                        <span class="code-comma">,</span>
+                        <span class="code-string">"Node.js"</span>
+                        <span class="code-comma">,</span>
+                        <span class="code-string">"Databases"</span>
+                        <span class="code-bracket">};</span>
+                    </div>
+                    <div class="code-line">
+                        <span class="code-bracket">}</span>
                     </div>
                 </div>
             </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
 
-            <div class="hero-info">
-                <h1 class="hero-title">
-                    <span class="title-line">Building the</span>
-                    <span class="title-line highlight">Backend Infrastructure</span>
-                    <span class="title-line">of Tomorrow</span>
-                </h1>
-
-                <p class="hero-description">
-                    Architecting scalable microservices, optimizing database performance,
-                    and deploying cloud-native solutions that power modern applications.
-                    Let's build something extraordinary together.
-                </p>
-
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <div class="stat-number" data-count="50">0</div>
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>About Me</h2>
+                <p class="section-subtitle">Crafting robust backend solutions with passion and precision</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-intro">
+                        I'm a dedicated Backend Developer with <strong>3+ years of experience</strong> 
+                        building scalable server-side applications. My expertise lies in creating 
+                        efficient APIs, optimizing database performance, and architecting systems 
+                        that can handle high traffic loads.
+                    </p>
+                    <div class="about-highlights">
+                        <div class="highlight-item">
+                            <i class="fas fa-server"></i>
+                            <div>
+                                <h4>Scalable Architecture</h4>
+                                <p>Design and implement microservices that grow with your business</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-database"></i>
+                            <div>
+                                <h4>Database Expertise</h4>
+                                <p>Optimize queries and design efficient data models for peak performance</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <i class="fas fa-cloud"></i>
+                            <div>
+                                <h4>Cloud Integration</h4>
+                                <p>Deploy and manage applications on modern cloud platforms</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">3+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">99%</div>
+                        <div class="stat-label">Uptime Achieved</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
                         <div class="stat-label">APIs Built</div>
                     </div>
-                    <div class="stat-item">
-                        <div class="stat-number" data-count="99">0</div>
-                        <div class="stat-label">% Uptime</div>
-                    </div>
-                    <div class="stat-item">
-                        <div class="stat-number" data-count="1000000">0</div>
-                        <div class="stat-label">Requests/Day</div>
-                    </div>
-                </div>
-
-                <div class="hero-actions">
-                    <button class="btn btn-primary" onclick="scrollToSection('projects')">
-                        <i class="fas fa-code"></i>
-                        View Projects
-                    </button>
-                    <button class="btn btn-secondary" onclick="scrollToSection('terminal')">
-                        <i class="fas fa-terminal"></i>
-                        Open Terminal
-                    </button>
                 </div>
             </div>
         </div>
     </section>
-    <!-- About Me Section -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <i class="fas fa-user-code"></i>
-                    About Me
-                </h2>
-                <p class="section-subtitle">
-                    Backend Developer passionate about building scalable systems and robust architectures
-                </p>
-            </div>
-
-            <div class="about-content">
-                <div class="about-profile">
-                    <div class="profile-image">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
-                            alt="Backend Developer" class="profile-img">
-                        <div class="profile-overlay">
-                            <div class="status-indicator">
-                                <span class="status-dot active"></span>
-                                <span>Available for opportunities</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="profile-info">
-                        <h3>Senior Backend Developer</h3>
-                        <p class="location">
-                            <i class="fas fa-map-marker-alt"></i>
-                            Your Location | Remote Available
-                        </p>
-                        <div class="profile-stats">
-                            <div class="stat-item">
-                                <span class="stat-number">5+</span>
-                                <span class="stat-label">Years Experience</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">50+</span>
-                                <span class="stat-label">Projects Completed</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">99%</span>
-                                <span class="stat-label">Client Satisfaction</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="about-details">
-                    <div class="bio-text">
-                        <h3>Hello! I'm a Backend Developer</h3>
-                        <p>
-                            With over <strong>5 years of experience</strong> in backend development, I specialize in
-                            building
-                            scalable, high-performance server-side applications using <strong>Java</strong>,
-                            <strong>Node.js</strong>,
-                            and modern database technologies.
-                        </p>
-                        <p>
-                            I'm passionate about creating robust API architectures, optimizing database performance,
-                            and implementing microservices that can handle millions of requests. My expertise spans
-                            across cloud deployment, containerization, and building systems that scale efficiently.
-                        </p>
-                        <p>
-                            When I'm not coding, I enjoy exploring new technologies, contributing to open-source
-                            projects,
-                            and sharing knowledge with the developer community.
-                        </p>
-                    </div>
-
-                    <div class="expertise-highlights">
-                        <h4>Core Expertise</h4>
-                        <div class="highlight-grid">
-                            <div class="highlight-item">
-                                <div class="highlight-icon">
-                                    <i class="fab fa-java"></i>
-                                </div>
-                                <h5>Java Development</h5>
-                                <p>Spring Boot, Spring Security, Hibernate, Maven</p>
-                            </div>
-                            <div class="highlight-item">
-                                <div class="highlight-icon">
-                                    <i class="fab fa-node-js"></i>
-                                </div>
-                                <h5>Node.js</h5>
-                                <p>Express.js, RESTful APIs, WebSocket, npm</p>
-                            </div>
-                            <div class="highlight-item">
-                                <div class="highlight-icon">
-                                    <i class="fas fa-database"></i>
-                                </div>
-                                <h5>Database Design</h5>
-                                <p>PostgreSQL, MongoDB, Redis, Query Optimization</p>
-                            </div>
-                            <div class="highlight-item">
-                                <div class="highlight-icon">
-                                    <i class="fas fa-cloud"></i>
-                                </div>
-                                <h5>Cloud & DevOps</h5>
-                                <p>AWS, Docker, Kubernetes, CI/CD</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="download-cv">
-                        <a href="/resume.pdf" class="btn btn-primary" target="_blank">
-                            <i class="fas fa-download"></i>
-                            Download Resume
-                        </a>
-                        <a href="#contact" class="btn btn-secondary">
-                            <i class="fas fa-envelope"></i>
-                            Get In Touch
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Education Section -->
-    <section id="education" class="education-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <i class="fas fa-graduation-cap"></i>
-                    Education & Certifications
-                </h2>
-                <p class="section-subtitle">
-                    My academic background and professional certifications in technology
-                </p>
-            </div>
-
-            <div class="education-container">
-                <div class="education-timeline">
-                    <div class="education-item">
-                        <div class="education-date">
-                            <span class="year">2018 - 2022</span>
-                            <div class="duration">4 years</div>
-                        </div>
-                        <div class="education-content">
-                            <div class="institution-logo">
-                                <i class="fas fa-university"></i>
-                            </div>
-                            <div class="education-details">
-                                <h3>Bachelor of Science in Computer Science</h3>
-                                <h4>State University of Technology</h4>
-                                <div class="degree-info">
-                                    <span class="grade">GPA: 3.8/4.0</span>
-                                    <span class="honors">Magna Cum Laude</span>
-                                </div>
-                                <p class="education-description">
-                                    Specialized in software engineering, data structures, algorithms,
-                                    and database systems. Completed senior capstone project on
-                                    microservices architecture.
-                                </p>
-                                <div class="relevant-coursework">
-                                    <h5>Key Coursework:</h5>
-                                    <div class="course-tags">
-                                        <span class="course-tag">Data Structures & Algorithms</span>
-                                        <span class="course-tag">Database Design</span>
-                                        <span class="course-tag">Software Engineering</span>
-                                        <span class="course-tag">Operating Systems</span>
-                                        <span class="course-tag">Web Technologies</span>
-                                        <span class="course-tag">System Architecture</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="education-item">
-                        <div class="education-date">
-                            <span class="year">2016 - 2018</span>
-                            <div class="duration">2 years</div>
-                        </div>
-                        <div class="education-content">
-                            <div class="institution-logo">
-                                <i class="fas fa-school"></i>
-                            </div>
-                            <div class="education-details">
-                                <h3>Associate Degree in Information Technology</h3>
-                                <h4>Community Technology College</h4>
-                                <div class="degree-info">
-                                    <span class="grade">GPA: 3.9/4.0</span>
-                                    <span class="honors">Dean's List</span>
-                                </div>
-                                <p class="education-description">
-                                    Foundation in programming fundamentals, networking, and
-                                    database concepts. Strong focus on practical application
-                                    and hands-on projects.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="certifications-grid">
-                    <h3 class="certifications-title">Professional Certifications</h3>
-
-                    <div class="certification-card">
-                        <div class="cert-logo">
-                            <i class="fab fa-aws"></i>
-                        </div>
-                        <div class="cert-details">
-                            <h4>AWS Certified Solutions Architect</h4>
-                            <p class="cert-issuer">Amazon Web Services</p>
-                            <div class="cert-date">Issued: March 2023</div>
-                            <div class="cert-validity">Valid until: March 2026</div>
-                        </div>
-                        <div class="cert-badge">
-                            <i class="fas fa-certificate"></i>
-                        </div>
-                    </div>
-
-                    <div class="certification-card">
-                        <div class="cert-logo">
-                            <i class="fab fa-java"></i>
-                        </div>
-                        <div class="cert-details">
-                            <h4>Oracle Certified Professional Java SE</h4>
-                            <p class="cert-issuer">Oracle Corporation</p>
-                            <div class="cert-date">Issued: January 2023</div>
-                            <div class="cert-validity">Valid until: January 2026</div>
-                        </div>
-                        <div class="cert-badge">
-                            <i class="fas fa-certificate"></i>
-                        </div>
-                    </div>
-
-                    <div class="certification-card">
-                        <div class="cert-logo">
-                            <i class="fab fa-docker"></i>
-                        </div>
-                        <div class="cert-details">
-                            <h4>Docker Certified Associate</h4>
-                            <p class="cert-issuer">Docker Inc.</p>
-                            <div class="cert-date">Issued: September 2022</div>
-                            <div class="cert-validity">Valid until: September 2025</div>
-                        </div>
-                        <div class="cert-badge">
-                            <i class="fas fa-certificate"></i>
-                        </div>
-                    </div>
-
-                    <div class="certification-card">
-                        <div class="cert-logo">
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <div class="cert-details">
-                            <h4>MongoDB Certified Developer</h4>
-                            <p class="cert-issuer">MongoDB Inc.</p>
-                            <div class="cert-date">Issued: November 2022</div>
-                            <div class="cert-validity">Valid until: November 2025</div>
-                        </div>
-                        <div class="cert-badge">
-                            <i class="fas fa-certificate"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- Experience Section -->
-    <section id="experience" class="experience-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <i class="fas fa-briefcase"></i>
-                    Professional Experience
-                </h2>
-                <p class="section-subtitle">
-                    My journey in backend development and software engineering
-                </p>
-            </div>
-
-            <div class="experience-timeline">
-                <!-- Current Position -->
-                <div class="experience-item current">
-                    <div class="timeline-marker">
-                        <div class="marker-dot current"></div>
-                    </div>
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="job-period">
-                                <span class="start-date">March 2023</span>
-                                <span class="separator">-</span>
-                                <span class="end-date current-badge">Present</span>
-                                <div class="duration">1 year 10 months</div>
-                            </div>
-                            <div class="company-logo">
-                                <i class="fas fa-building"></i>
-                            </div>
-                        </div>
-
-                        <div class="experience-content">
-                            <h3 class="job-title">Senior Backend Developer</h3>
-                            <h4 class="company-name">TechFlow Solutions Inc.</h4>
-                            <div class="job-location">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>San Francisco, CA (Remote)</span>
-                            </div>
-
-                            <p class="job-description">
-                                Leading backend development for high-traffic fintech applications,
-                                architecting microservices that process millions of transactions daily.
-                                Mentoring junior developers and establishing engineering best practices.
-                            </p>
-
-                            <div class="key-achievements">
-                                <h5>Key Achievements:</h5>
-                                <ul class="achievement-list">
-                                    <li>
-                                        <i class="fas fa-rocket"></i>
-                                        <span>Improved API response time by 65% through database optimization and
-                                            caching</span>
-                                    </li>
-                                    <li>
-                                        <i class="fas fa-users"></i>
-                                        <span>Led team of 5 developers in agile development practices</span>
-                                    </li>
-                                    <li>
-                                        <i class="fas fa-chart-line"></i>
-                                        <span>Increased system throughput to handle 2M+ daily transactions</span>
-                                    </li>
-                                    <li>
-                                        <i class="fas fa-shield-alt"></i>
-                                        <span>Implemented security measures reducing vulnerabilities by 80%</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div class="tech-stack">
-                                <h5>Technologies Used:</h5>
-                                <div class="tech-tags">
-                                    <span class="tech-tag java">Java</span>
-                                    <span class="tech-tag spring">Spring Boot</span>
-                                    <span class="tech-tag">PostgreSQL</span>
-                                    <span class="tech-tag">Redis</span>
-                                    <span class="tech-tag">AWS</span>
-                                    <span class="tech-tag">Docker</span>
-                                    <span class="tech-tag">Kubernetes</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Previous Position 1 -->
-                <div class="experience-item">
-                    <div class="timeline-marker">
-                        <div class="marker-dot"></div>
-                    </div>
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="job-period">
-                                <span class="start-date">June 2021</span>
-                                <span class="separator">-</span>
-                                <span class="end-date">February 2023</span>
-                                <div class="duration">1 year 9 months</div>
-                            </div>
-                            <div class="company-logo">
-                                <i class="fas fa-lightbulb"></i>
-                            </div>
-                        </div>
-
-                        <div class="experience-content">
-                            <h3 class="job-title">Backend Developer</h3>
-                            <h4 class="company-name">Digital Innovation Labs</h4>
-                            <div class="job-location">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Austin, TX (Hybrid)</span>
-                            </div>
-
-                            <p class="job-description">
-                                Developed scalable Node.js applications and maintained legacy Java systems.
-                                Collaborated with cross-functional teams to deliver full-stack solutions
-                                for enterprise clients.
-                            </p>
-
-                            <div class="key-achievements">
-                                <h5>Key Achievements:</h5>
-                                <ul class="achievement-list">
-                                    <li>
-                                        <i class="fas fa-code"></i>
-                                        <span>Built RESTful APIs serving 500K+ daily active users</span>
-                                    </li>
-                                    <li>
-                                        <i class="fas fa-database"></i>
-                                        <span>Optimized database queries reducing load times by 40%</span>
-                                    </li>
-                                    <li>
-                                        <i class="fas fa-sync-alt"></i>
-                                        <span>Implemented automated CI/CD pipelines reducing deployment time by
-                                            60%</span>
-                                    </li>
-                                    <li>
-                                        <i class="fas fa-bug"></i>
-                                        <span>Reduced production bugs by 45% through comprehensive testing</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div class="tech-stack">
-                                <h5>Technologies Used:</h5>
-                                <div class="tech-tags">
-                                    <span class="tech-tag nodejs">Node.js</span>
-                                    <span class="tech-tag">Express.js</span>
-                                    <span class="tech-tag">MongoDB</span>
-                                    <span class="tech-tag">MySQL</span>
-                                    <span class="tech-tag">Jenkins</span>
-                                    <span class="tech-tag">Git</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Previous Position 2 -->
-                <div class="experience-item">
-                    <div class="timeline-marker">
-                        <div class="marker-dot"></div>
-                    </div>
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="job-period">
-                                <span class="start-date">August 2020</span>
-                                <span class="separator">-</span>
-                                <span class="end-date">May 2021</span>
-                                <div class="duration">10 months</div>
-                            </div>
-                            <div class="company-logo">
-                                <i class="fas fa-rocket"></i>
-                            </div>
-                        </div>
-
-                        <div class="experience-content">
-                            <h3 class="job-title">Junior Backend Developer</h3>
-                            <h4 class="company-name">StartupTech Co.</h4>
-                            <div class="job-location">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Denver, CO (On-site)</span>
-                            </div>
-
-                            <p class="job-description">
-                                Started my professional journey developing REST APIs and database integrations.
-                                Gained hands-on experience with Java Spring framework and learned best practices
-                                for scalable backend development.
-                            </p>
-
-                            <div class="key-achievements">
-                                <h5>Key Achievements:</h5>
-                                <ul class="achievement-list">
-                                    <li>
-                                        <i class="fas fa-graduation-cap"></i>
-                                        <span>Successfully completed 6-month intensive training program</span>
-                                    </li>
-                                    <li>
-                                        <i class="fas fa-database"></i>
-                                        <span>Designed database schemas for 3 major application modules</span>
-                                    </li>
-                                    <li>
-                                        <i class="fas fa-cog"></i>
-                                        <span>Implemented comprehensive logging and monitoring systems</span>
-                                    </li>
-                                    <li>
-                                        <i class="fas fa-star"></i>
-                                        <span>Received "Rising Star" award for exceptional performance</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div class="tech-stack">
-                                <h5>Technologies Used:</h5>
-                                <div class="tech-tags">
-                                    <span class="tech-tag java">Java</span>
-                                    <span class="tech-tag spring">Spring</span>
-                                    <span class="tech-tag">MySQL</span>
-                                    <span class="tech-tag">Maven</span>
-                                    <span class="tech-tag">JUnit</span>
-                                    <span class="tech-tag">Postman</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Internship -->
-                <div class="experience-item">
-                    <div class="timeline-marker">
-                        <div class="marker-dot"></div>
-                    </div>
-                    <div class="experience-card">
-                        <div class="experience-header">
-                            <div class="job-period">
-                                <span class="start-date">June 2020</span>
-                                <span class="separator">-</span>
-                                <span class="end-date">July 2020</span>
-                                <div class="duration">2 months</div>
-                            </div>
-                            <div class="company-logo">
-                                <i class="fas fa-code-branch"></i>
-                            </div>
-                        </div>
-
-                        <div class="experience-content">
-                            <h3 class="job-title">Software Development Intern</h3>
-                            <h4 class="company-name">CodeCraft Solutions</h4>
-                            <div class="job-location">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Remote</span>
-                            </div>
-
-                            <p class="job-description">
-                                First professional experience in software development. Worked on
-                                internal tools and assisted in database migration projects while
-                                learning industry best practices.
-                            </p>
-
-                            <div class="key-achievements">
-                                <h5>Key Achievements:</h5>
-                                <ul class="achievement-list">
-                                    <li>
-                                        <i class="fas fa-tools"></i>
-                                        <span>Developed internal reporting tool used by 50+ employees</span>
-                                    </li>
-                                    <li>
-                                        <i class="fas fa-database"></i>
-                                        <span>Assisted in migrating legacy database to PostgreSQL</span>
-                                    </li>
-                                    <li>
-                                        <i class="fas fa-book"></i>
-                                        <span>Created technical documentation for onboarding processes</span>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <div class="tech-stack">
-                                <h5>Technologies Used:</h5>
-                                <div class="tech-tags">
-                                    <span class="tech-tag">Python</span>
-                                    <span class="tech-tag">PostgreSQL</span>
-                                    <span class="tech-tag">HTML/CSS</span>
-                                    <span class="tech-tag">Git</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
 
     <!-- Skills Section -->
-    <section id="skills" class="skills-section">
+    <section id="skills" class="skills">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">
-                    <i class="fas fa-cogs"></i>
-                    Technical Skills
-                </h2>
-                <p class="section-subtitle">
-                    Technologies and tools I use to build amazing backend solutions
-                </p>
+                <h2>Technical Skills</h2>
+                <p class="section-subtitle">Technologies I work with to build amazing backends</p>
             </div>
-
-            <div class="skills-container">
-                <!-- Programming Languages -->
+            <div class="skills-grid">
                 <div class="skill-category">
                     <div class="category-header">
+                        <i class="fas fa-code"></i>
                         <h3>Programming Languages</h3>
-                        <div class="category-icon">
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <i class="fab fa-java"></i>
+                            <span>Java</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="90"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fab fa-node-js"></i>
+                            <span>Node.js</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="85"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
+                            <i class="fab fa-js-square"></i>
+                            <span>JavaScript</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="88"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item">
                             <i class="fas fa-code"></i>
-                        </div>
-                    </div>
-                    <div class="skills-grid">
-                        <div class="skill-card" data-level="expert">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
-                                    alt="Java">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Java</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Expert</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="expert">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
-                                    alt="Node.js">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Node.js</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Expert</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="advanced">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
-                                    alt="JavaScript">
-                            </div>
-                            <div class="skill-info">
-                                <h4>JavaScript</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Advanced</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="advanced">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
-                                    alt="TypeScript">
-                            </div>
-                            <div class="skill-info">
-                                <h4>TypeScript</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Advanced</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="intermediate">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                                    alt="Python">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Python</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Intermediate</span>
-                                </div>
+                            <span>TypeScript</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="80"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Frameworks -->
                 <div class="skill-category">
                     <div class="category-header">
-                        <h3>Frameworks & Libraries</h3>
-                        <div class="category-icon">
-                            <i class="fas fa-layer-group"></i>
-                        </div>
-                    </div>
-                    <div class="skills-grid">
-                        <div class="skill-card" data-level="expert">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg"
-                                    alt="Spring Boot">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Spring Boot</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Expert</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="advanced">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"
-                                    alt="Express.js">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Express.js</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Advanced</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="advanced">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/hibernate/hibernate-original.svg"
-                                    alt="Hibernate">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Hibernate</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Advanced</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="advanced">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-plain.svg"
-                                    alt="NestJS">
-                            </div>
-                            <div class="skill-info">
-                                <h4>NestJS</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Advanced</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="intermediate">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg"
-                                    alt="FastAPI">
-                            </div>
-                            <div class="skill-info">
-                                <h4>FastAPI</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Intermediate</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Databases -->
-                <div class="skill-category">
-                    <div class="category-header">
+                        <i class="fas fa-database"></i>
                         <h3>Databases</h3>
-                        <div class="category-icon">
-                            <i class="fas fa-database"></i>
-                        </div>
                     </div>
-                    <div class="skills-grid">
-                        <div class="skill-card" data-level="expert">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
-                                    alt="PostgreSQL">
-                            </div>
-                            <div class="skill-info">
-                                <h4>PostgreSQL</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Expert</span>
-                                </div>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <i class="fas fa-database"></i>
+                            <span>MySQL</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="85"></div>
                             </div>
                         </div>
-
-                        <div class="skill-card" data-level="expert">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"
-                                    alt="MongoDB">
-                            </div>
-                            <div class="skill-info">
-                                <h4>MongoDB</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Expert</span>
-                                </div>
+                        <div class="skill-item">
+                            <i class="fas fa-elephant"></i>
+                            <span>PostgreSQL</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="82"></div>
                             </div>
                         </div>
-
-                        <div class="skill-card" data-level="advanced">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg"
-                                    alt="Redis">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Redis</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Advanced</span>
-                                </div>
+                        <div class="skill-item">
+                            <i class="fas fa-leaf"></i>
+                            <span>MongoDB</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="88"></div>
                             </div>
                         </div>
-
-                        <div class="skill-card" data-level="advanced">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
-                                    alt="MySQL">
-                            </div>
-                            <div class="skill-info">
-                                <h4>MySQL</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Advanced</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="intermediate">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/elasticsearch/elasticsearch-original.svg"
-                                    alt="Elasticsearch">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Elasticsearch</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Intermediate</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="intermediate">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cassandra/cassandra-original.svg"
-                                    alt="Cassandra">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Cassandra</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Intermediate</span>
-                                </div>
+                        <div class="skill-item">
+                            <i class="fas fa-memory"></i>
+                            <span>Redis</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="75"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Cloud & DevOps -->
                 <div class="skill-category">
                     <div class="category-header">
+                        <i class="fas fa-cloud"></i>
                         <h3>Cloud & DevOps</h3>
-                        <div class="category-icon">
-                            <i class="fas fa-cloud"></i>
-                        </div>
                     </div>
-                    <div class="skills-grid">
-                        <div class="skill-card" data-level="advanced">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg"
-                                    alt="AWS">
-                            </div>
-                            <div class="skill-info">
-                                <h4>AWS</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Advanced</span>
-                                </div>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <i class="fab fa-aws"></i>
+                            <span>AWS</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="80"></div>
                             </div>
                         </div>
-
-                        <div class="skill-card" data-level="advanced">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
-                                    alt="Docker">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Docker</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Advanced</span>
-                                </div>
+                        <div class="skill-item">
+                            <i class="fab fa-docker"></i>
+                            <span>Docker</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="85"></div>
                             </div>
                         </div>
-
-                        <div class="skill-card" data-level="intermediate">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg"
-                                    alt="Kubernetes">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Kubernetes</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Intermediate</span>
-                                </div>
+                        <div class="skill-item">
+                            <i class="fas fa-dharmachakra"></i>
+                            <span>Kubernetes</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="70"></div>
                             </div>
                         </div>
-
-                        <div class="skill-card" data-level="expert">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
-                                    alt="Git">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Git</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Expert</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="intermediate">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg"
-                                    alt="Jenkins">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Jenkins</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Intermediate</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="advanced">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg"
-                                    alt="Nginx">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Nginx</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Advanced</span>
-                                </div>
+                        <div class="skill-item">
+                            <i class="fas fa-infinity"></i>
+                            <span>CI/CD</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="78"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Development Tools -->
                 <div class="skill-category">
                     <div class="category-header">
-                        <h3>Development Tools</h3>
-                        <div class="category-icon">
-                            <i class="fas fa-tools"></i>
-                        </div>
+                        <i class="fas fa-cogs"></i>
+                        <h3>Frameworks & Tools</h3>
                     </div>
-                    <div class="skills-grid">
-                        <div class="skill-card" data-level="expert">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/intellij/intellij-original.svg"
-                                    alt="IntelliJ IDEA">
-                            </div>
-                            <div class="skill-info">
-                                <h4>IntelliJ IDEA</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Expert</span>
-                                </div>
+                    <div class="skill-items">
+                        <div class="skill-item">
+                            <i class="fas fa-leaf"></i>
+                            <span>Spring Boot</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="90"></div>
                             </div>
                         </div>
-
-                        <div class="skill-card" data-level="expert">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
-                                    alt="VS Code">
-                            </div>
-                            <div class="skill-info">
-                                <h4>VS Code</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Expert</span>
-                                </div>
+                        <div class="skill-item">
+                            <i class="fas fa-route"></i>
+                            <span>Express.js</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="87"></div>
                             </div>
                         </div>
-
-                        <div class="skill-card" data-level="advanced">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg"
-                                    alt="Postman">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Postman</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Advanced</span>
-                                </div>
+                        <div class="skill-item">
+                            <i class="fab fa-git-alt"></i>
+                            <span>Git</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="85"></div>
                             </div>
                         </div>
-
-                        <div class="skill-card" data-level="intermediate">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg"
-                                    alt="Jira">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Jira</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Intermediate</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="advanced">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/slack/slack-original.svg"
-                                    alt="Slack">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Slack</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Advanced</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Message Queues & Streaming -->
-                <div class="skill-category">
-                    <div class="category-header">
-                        <h3>Message Queues & Streaming</h3>
-                        <div class="category-icon">
-                            <i class="fas fa-stream"></i>
-                        </div>
-                    </div>
-                    <div class="skills-grid">
-                        <div class="skill-card" data-level="advanced">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg"
-                                    alt="Apache Kafka">
-                            </div>
-                            <div class="skill-info">
-                                <h4>Apache Kafka</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Advanced</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="skill-card" data-level="intermediate">
-                            <div class="skill-image">
-                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rabbitmq/rabbitmq-original.svg"
-                                    alt="RabbitMQ">
-                            </div>
-                            <div class="skill-info">
-                                <h4>RabbitMQ</h4>
-                                <div class="skill-level">
-                                    <span class="level-text">Intermediate</span>
-                                </div>
+                        <div class="skill-item">
+                            <i class="fas fa-box"></i>
+                            <span>Maven</span>
+                            <div class="skill-level">
+                                <div class="skill-bar" data-level="80"></div>
                             </div>
                         </div>
                     </div>
@@ -1211,555 +321,147 @@
         </div>
     </section>
 
-
-    <!-- Interactive Terminal Section -->
-    <section id="terminal" class="terminal-section">
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">
-                    <i class="fas fa-terminal"></i>
-                    Interactive Terminal
-                </h2>
-                <p class="section-subtitle">
-                    Explore my skills and experience through an interactive command line interface
-                </p>
+                <h2>Featured Projects</h2>
+                <p class="section-subtitle">Showcasing my backend development expertise through real-world applications</p>
             </div>
-
-            <div class="terminal-container">
-                <div class="terminal-window full-terminal">
-                    <div class="terminal-header">
-                        <div class="terminal-controls">
-                            <span class="control close"></span>
-                            <span class="control minimize"></span>
-                            <span class="control maximize"></span>
-                        </div>
-                        <div class="terminal-title">backend-developer@portfolio:~$</div>
-                        <div class="terminal-menu">
-                            <button class="terminal-btn" onclick="clearTerminal()">Clear</button>
-                            <button class="terminal-btn" onclick="showHelp()">Help</button>
-                        </div>
-                    </div>
-
-                    <div class="terminal-body" id="terminal-output">
-                        <div class="welcome-message">
-                            <pre class="ascii-art">
- ____             _                  _   ____             
-| __ )  __ _  ___| | _____ _ __   __| | |  _ \  _____   __
-|  _ \ / _` |/ __| |/ / _ \ '_ \ / _` | | | | |/ _ \ \ / /
-| |_) | (_| | (__|   <  __/ | | | (_| | | |_| |  __/\ V / 
-|____/ \__,_|\___|_|\_\___|_| |_|\__,_| |____/ \___| \_/  
-                                                          
-            </pre>
-                            <div class="welcome-text">
-                                <p>Welcome to my interactive portfolio terminal!</p>
-                                <p>Type <span class="highlight">'help'</span> to see available commands.</p>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="https://github.com/yourusername/ecommerce-api" target="_blank" class="project-link">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="https://api-demo.yoursite.com" target="_blank" class="project-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
                             </div>
                         </div>
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=500&h=300&fit=crop" alt="E-Commerce API">
                     </div>
-
-                    <div class="terminal-input-container">
-                        <span class="terminal-prompt">backend-developer@portfolio:~$</span>
-                        <input type="text" class="terminal-input" id="terminal-input" placeholder="Type a command..."
-                            autocomplete="off">
-                    </div>
-                </div>
-
-                <div class="terminal-sidebar">
-                    <div class="sidebar-section">
-                        <h3>Quick Commands</h3>
-                        <div class="quick-commands">
-                            <button class="quick-cmd" onclick="executeCommand('skills')">skills</button>
-                            <button class="quick-cmd" onclick="executeCommand('projects')">projects</button>
-                            <button class="quick-cmd" onclick="executeCommand('experience')">experience</button>
-                            <button class="quick-cmd" onclick="executeCommand('contact')">contact</button>
-                            <button class="quick-cmd" onclick="executeCommand('resume')">resume</button>
-                        </div>
-                    </div>
-
-                    <div class="sidebar-section">
-                        <h3>System Status</h3>
-                        <div class="system-status">
-                            <div class="status-item">
-                                <span class="status-label">Portfolio Status:</span>
-                                <span class="status-value online">Online</span>
-                            </div>
-                            <div class="status-item">
-                                <span class="status-label">Last Updated:</span>
-                                <span class="status-value">2024-01-15</span>
-                            </div>
-                            <div class="status-item">
-                                <span class="status-label">Response Time:</span>
-                                <span class="status-value">
-                                    < 100ms</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Dashboard -->
-    <section id="skills" class="skills-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <i class="fas fa-chart-line"></i>
-                    Technical Dashboard
-                </h2>
-                <p class="section-subtitle">
-                    Real-time overview of my technical expertise and proficiency levels
-                </p>
-            </div>
-
-            <div class="dashboard-grid">
-                <!-- Programming Languages -->
-                <div class="dashboard-card">
-                    <div class="card-header">
-                        <h3><i class="fas fa-code"></i> Programming Languages</h3>
-                        <div class="card-controls">
-                            <button class="control-btn" onclick="refreshSkillData('languages')">
-                                <i class="fas fa-sync-alt"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <div class="skill-radar" id="languages-chart"></div>
-                        <div class="skill-list">
-                            <div class="skill-item" data-skill="java">
-                                <div class="skill-info">
-                                    <span class="skill-name">Java</span>
-                                    <span class="skill-level">Expert</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-progress="95"></div>
-                                </div>
-                                <div class="skill-stats">
-                                    <span class="stat">5+ years</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-item" data-skill="nodejs">
-                                <div class="skill-info">
-                                    <span class="skill-name">Node.js</span>
-                                    <span class="skill-level">Advanced</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-progress="88"></div>
-                                </div>
-                                <div class="skill-stats">
-                                    <span class="stat">4+ years</span>
-                                </div>
-                            </div>
-
-                            <div class="skill-item" data-skill="python">
-                                <div class="skill-info">
-                                    <span class="skill-name">Python</span>
-                                    <span class="skill-level">Intermediate</span>
-                                </div>
-                                <div class="skill-bar">
-                                    <div class="skill-progress" data-progress="75"></div>
-                                </div>
-                                <div class="skill-stats">
-                                    <span class="stat">3+ years</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Database Technologies -->
-                <div class="dashboard-card">
-                    <div class="card-header">
-                        <h3><i class="fas fa-database"></i> Database Technologies</h3>
-                    </div>
-                    <div class="card-content">
-                        <div class="database-grid">
-                            <div class="db-item sql-db">
-                                <div class="db-icon">
-                                    <i class="fas fa-server"></i>
-                                </div>
-                                <h4>SQL Databases</h4>
-                                <div class="db-list">
-                                    <div class="db-tech">
-                                        <span>PostgreSQL</span>
-                                        <div class="proficiency expert"></div>
-                                    </div>
-                                    <div class="db-tech">
-                                        <span>MySQL</span>
-                                        <div class="proficiency advanced"></div>
-                                    </div>
-                                    <div class="db-tech">
-                                        <span>SQL Server</span>
-                                        <div class="proficiency intermediate"></div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="db-item nosql-db">
-                                <div class="db-icon">
-                                    <i class="fas fa-leaf"></i>
-                                </div>
-                                <h4>NoSQL Databases</h4>
-                                <div class="db-list">
-                                    <div class="db-tech">
-                                        <span>MongoDB</span>
-                                        <div class="proficiency expert"></div>
-                                    </div>
-                                    <div class="db-tech">
-                                        <span>Redis</span>
-                                        <div class="proficiency advanced"></div>
-                                    </div>
-                                    <div class="db-tech">
-                                        <span>Cassandra</span>
-                                        <div class="proficiency intermediate"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="db-metrics">
-                            <div class="metric">
-                                <div class="metric-value">10TB+</div>
-                                <div class="metric-label">Data Managed</div>
-                            </div>
-                            <div class="metric">
-                                <div class="metric-value">99.9%</div>
-                                <div class="metric-label">Query Performance</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cloud & DevOps -->
-                <div class="dashboard-card">
-                    <div class="card-header">
-                        <h3><i class="fas fa-cloud"></i> Cloud & DevOps</h3>
-                    </div>
-                    <div class="card-content">
-                        <div class="cloud-services">
-                            <div class="cloud-provider aws">
-                                <div class="provider-logo">
-                                    <i class="fab fa-aws"></i>
-                                </div>
-                                <h4>Amazon Web Services</h4>
-                                <div class="service-list">
-                                    <span class="service">EC2</span>
-                                    <span class="service">RDS</span>
-                                    <span class="service">Lambda</span>
-                                    <span class="service">S3</span>
-                                    <span class="service">EKS</span>
-                                </div>
-                            </div>
-
-                            <div class="cloud-provider docker">
-                                <div class="provider-logo">
-                                    <i class="fab fa-docker"></i>
-                                </div>
-                                <h4>Containerization</h4>
-                                <div class="service-list">
-                                    <span class="service">Docker</span>
-                                    <span class="service">Kubernetes</span>
-                                    <span class="service">Docker Compose</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="deployment-stats">
-                            <canvas id="deployment-chart" width="300" height="150"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Performance Metrics -->
-                <!-- <div class="dashboard-card performance-card">
-                    <div class="card-header">
-                        <h3><i class="fas fa-tachometer-alt"></i> Performance Metrics</h3>
-                        <div class="live-indicator">
-                            <span class="live-dot"></span>
-                            <span>LIVE</span>
-                        </div>
-                    </div>
-                    <div class="card-content">
-                        <div class="metrics-grid">
-                            <div class="metric-gauge">
-                                <canvas id="response-time-gauge" width="120" height="120"></canvas>
-                                <div class="metric-info">
-                                    <div class="metric-value">45ms</div>
-                                    <div class="metric-label">Avg Response</div>
-                                </div>
-                            </div>
-
-                            <div class="metric-gauge">
-                                <canvas id="throughput-gauge" width="120" height="120"></canvas>
-                                <div class="metric-info">
-                                    <div class="metric-value">5.2K</div>
-                                    <div class="metric-label">Requests/sec</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="real-time-chart">
-                            <canvas id="real-time-metrics" width="400" height="100"></canvas>
-                        </div>
-                    </div>
-                </div> -->
-            </div>
-        </div>
-    </section>
-
-    <!-- 3D Architecture Visualization -->
-    <!-- <section id="architecture" class="architecture-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <i class="fas fa-sitemap"></i>
-                    System Architecture
-                </h2>
-                <p class="section-subtitle">
-                    Interactive 3D visualization of microservices architecture and system design
-                </p>
-            </div>
-
-            <div class="architecture-container">
-                <div class="architecture-viewer">
-                    <div class="viewer-controls">
-                        <button class="control-btn active" data-view="microservices">
-                            <i class="fas fa-cubes"></i>
-                            Microservices
-                        </button>
-                        <button class="control-btn" data-view="database">
-                            <i class="fas fa-database"></i>
-                            Database Layer
-                        </button>
-                        <button class="control-btn" data-view="deployment">
-                            <i class="fas fa-cloud"></i>
-                            Deployment
-                        </button>
-                        <button class="control-btn" data-view="monitoring">
-                            <i class="fas fa-chart-bar"></i>
-                            Monitoring
-                        </button>
-                    </div>
-
-                    <div id="architecture-3d" class="architecture-3d">
-                        
-                    </div>
-
-                    <div class="architecture-info" id="architecture-info">
-                        <h3>Microservices Architecture</h3>
-                        <p>Hover over components to learn more about the system design.</p>
-                    </div>
-                </div>
-
-                <div class="architecture-details">
-                    <div class="detail-panel" id="detail-panel">
-                        <h4>System Overview</h4>
-                        <div class="tech-stack">
-                            <div class="stack-layer">
-                                <div class="layer-title">API Gateway</div>
-                                <div class="layer-tech">Spring Cloud Gateway, Zuul</div>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="layer-title">Services</div>
-                                <div class="layer-tech">Spring Boot, Node.js Express</div>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="layer-title">Data Layer</div>
-                                <div class="layer-tech">PostgreSQL, MongoDB, Redis</div>
-                            </div>
-                            <div class="stack-layer">
-                                <div class="layer-title">Infrastructure</div>
-                                <div class="layer-tech">Docker, Kubernetes, AWS</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section> -->
-
-    <!-- Advanced Projects Showcase -->
-    <section id="projects" class="projects-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <i class="fas fa-laptop-code"></i>
-                    Featured Projects
-                </h2>
-                <p class="section-subtitle">
-                    Production-ready applications showcasing advanced backend engineering
-                </p>
-            </div>
-
-            <div class="projects-filter">
-                <button class="filter-btn active" data-filter="all">All Projects</button>
-                <button class="filter-btn" data-filter="java">Java</button>
-                <button class="filter-btn" data-filter="nodejs">Node.js</button>
-                <button class="filter-btn" data-filter="microservices">Microservices</button>
-                <button class="filter-btn" data-filter="database">Database</button>
-            </div>
-
-            <div class="projects-grid" id="projects-grid">
-                <!-- Project 1: E-commerce Platform -->
-                <div class="project-card advanced" data-category="java microservices">
-                    <div class="project-header">
-                        <div class="project-status">
-                            <span class="status-dot production"></span>
-                            <span>Production</span>
-                        </div>
-                        <div class="project-actions">
-                            <button class="action-btn" onclick="showProjectDemo('ecommerce')">
-                                <i class="fas fa-play"></i>
-                            </button>
-                            <a href="https://github.com/yourname/ecommerce-platform" class="action-btn" target="_blank">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
-                    </div>
-
                     <div class="project-content">
-                        <h3>E-Commerce Microservices Platform</h3>
-                        <p class="project-description">
-                            Scalable e-commerce platform built with microservices architecture,
-                            handling 100K+ daily transactions with 99.99% uptime.
-                        </p>
-
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <i class="fas fa-users"></i>
-                                <span>100K+ Users</span>
-                            </div>
-                            <div class="metric">
-                                <i class="fas fa-server"></i>
-                                <span>12 Services</span>
-                            </div>
-                            <div class="metric">
-                                <i class="fas fa-database"></i>
-                                <span>5TB Data</span>
-                            </div>
+                        <div class="project-category">Full Stack Backend</div>
+                        <h3>E-Commerce Microservices API</h3>
+                        <p>Scalable microservices architecture built with Spring Boot, featuring user management, product catalog, order processing, and payment integration. Handles 10K+ concurrent users with 99.9% uptime.</p>
+                        <div class="project-features">
+                            <span><i class="fas fa-check"></i> RESTful API Design</span>
+                            <span><i class="fas fa-check"></i> JWT Authentication</span>
+                            <span><i class="fas fa-check"></i> Database Optimization</span>
+                            <span><i class="fas fa-check"></i> Docker Deployment</span>
                         </div>
-
-                        <div class="tech-stack-mini">
-                            <span class="tech java">Java</span>
-                            <span class="tech spring">Spring Boot</span>
-                            <span class="tech">PostgreSQL</span>
-                            <span class="tech">Redis</span>
-                            <span class="tech">Kafka</span>
-                            <span class="tech">Docker</span>
-                        </div>
-
-                        <div class="project-architecture">
-                            <div class="arch-diagram">
-                                <div class="service-node">API Gateway</div>
-                                <div class="service-node">User Service</div>
-                                <div class="service-node">Product Service</div>
-                                <div class="service-node">Order Service</div>
-                                <div class="service-node">Payment Service</div>
-                            </div>
+                        <div class="project-tech">
+                            <span class="tech-tag java">Java</span>
+                            <span class="tech-tag spring">Spring Boot</span>
+                            <span class="tech-tag mysql">MySQL</span>
+                            <span class="tech-tag redis">Redis</span>
+                            <span class="tech-tag aws">AWS</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 2: Real-time Analytics -->
-                <div class="project-card advanced" data-category="nodejs database">
-                    <div class="project-header">
-                        <div class="project-status">
-                            <span class="status-dot production"></span>
-                            <span>Production</span>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="https://github.com/yourusername/chat-app" target="_blank" class="project-link">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="https://chat-demo.yoursite.com" target="_blank" class="project-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="project-actions">
-                            <button class="action-btn" onclick="showProjectDemo('analytics')">
-                                <i class="fas fa-play"></i>
-                            </button>
-                            <a href="https://github.com/yourname/analytics-platform" class="action-btn" target="_blank">
-                                <i class="fab fa-github"></i>
-                            </a>
-                        </div>
+                        <img src="https://images.unsplash.com/photo-1577563908411-5077b6dc7624?w=500&h=300&fit=crop" alt="Real-time Chat">
                     </div>
-
                     <div class="project-content">
-                        <h3>Real-time Analytics Engine</h3>
-                        <p class="project-description">
-                            High-throughput analytics platform processing millions of events
-                            per second with real-time dashboard and ML-powered insights.
-                        </p>
-
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <i class="fas fa-bolt"></i>
-                                <span>1M+ Events/sec</span>
-                            </div>
-                            <div class="metric">
-                                <i class="fas fa-clock"></i>
-                                <span>
-                                    < 100ms Latency</span>
-                            </div>
-                            <div class="metric">
-                                <i class="fas fa-chart-line"></i>
-                                <span>Real-time ML</span>
-                            </div>
+                        <div class="project-category">Real-time Application</div>
+                        <h3>Real-time Chat Platform</h3>
+                        <p>WebSocket-based chat application with rooms, file sharing, and message persistence. Built with Node.js and Socket.io, supporting thousands of concurrent connections with horizontal scaling.</p>
+                        <div class="project-features">
+                            <span><i class="fas fa-check"></i> Real-time Messaging</span>
+                            <span><i class="fas fa-check"></i> File Upload System</span>
+                            <span><i class="fas fa-check"></i> Room Management</span>
+                            <span><i class="fas fa-check"></i> Message History</span>
                         </div>
-
-                        <div class="tech-stack-mini">
-                            <span class="tech nodejs">Node.js</span>
-                            <span class="tech">Apache Kafka</span>
-                            <span class="tech">ClickHouse</span>
-                            <span class="tech">Redis</span>
-                            <span class="tech">WebSocket</span>
-                        </div>
-
-                        <div class="real-time-demo">
-                            <canvas id="analytics-demo" width="300" height="100"></canvas>
+                        <div class="project-tech">
+                            <span class="tech-tag nodejs">Node.js</span>
+                            <span class="tech-tag socketio">Socket.io</span>
+                            <span class="tech-tag mongodb">MongoDB</span>
+                            <span class="tech-tag express">Express.js</span>
+                            <span class="tech-tag jwt">JWT</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Project 3: API Gateway -->
-                <div class="project-card advanced" data-category="java microservices">
-                    <div class="project-header">
-                        <div class="project-status">
-                            <span class="status-dot development"></span>
-                            <span>Development</span>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="https://github.com/yourusername/task-management" target="_blank" class="project-link">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="https://task-api.yoursite.com/docs" target="_blank" class="project-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
                         </div>
-                        <div class="project-actions">
-                            <button class="action-btn" onclick="showProjectDemo('gateway')">
-                                <i class="fas fa-play"></i>
-                            </button>
-                            <a href="https://github.com/yourname/api-gateway" class="action-btn" target="_blank">
-                                <i class="fab fa-github"></i>
-                            </a>
+                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=500&h=300&fit=crop" alt="Task Management">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category">API Development</div>
+                        <h3>Task Management System</h3>
+                        <p>Comprehensive RESTful API with role-based authentication, task assignment, and real-time notifications. Features extensive API documentation with Swagger and comprehensive test coverage.</p>
+                        <div class="project-features">
+                            <span><i class="fas fa-check"></i> Role-based Auth</span>
+                            <span><i class="fas fa-check"></i> API Documentation</span>
+                            <span class="tech-tag"></span>
+                            <span><i class="fas fa-check"></i> Email Notifications</span>
+                            <span><i class="fas fa-check"></i> Data Analytics</span>
+                        </div>
+                        <div class="project-tech">
+                            <span class="tech-tag nodejs">Node.js</span>
+                            <span class="tech-tag express">Express.js</span>
+                            <span class="tech-tag postgresql">PostgreSQL</span>
+                            <span class="tech-tag swagger">Swagger</span>
+                            <span class="tech-tag jest">Jest</span>
                         </div>
                     </div>
+                </div>
 
-                    <div class="project-content">
-                        <h3>Intelligent API Gateway</h3>
-                        <p class="project-description">
-                            Next-generation API gateway with ML-powered rate limiting,
-                            auto-scaling, and advanced security features.
-                        </p>
-
-                        <div class="project-metrics">
-                            <div class="metric">
-                                <i class="fas fa-shield-alt"></i>
-                                <span>Zero Breaches</span>
-                            </div>
-                            <div class="metric">
-                                <i class="fas fa-expand-arrows-alt"></i>
-                                <span>Auto-scaling</span>
-                            </div>
-                            <div class="metric">
-                                <i class="fas fa-robot"></i>
-                                <span>ML-powered</span>
+                <div class="project-card">
+                    <div class="project-image">
+                        <div class="project-overlay">
+                            <div class="project-links">
+                                <a href="https://github.com/yourusername/analytics-pipeline" target="_blank" class="project-link">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="https://analytics-demo.yoursite.com" target="_blank" class="project-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
                             </div>
                         </div>
-
-                        <div class="tech-stack-mini">
-                            <span class="tech java">Java</span>
-                            <span class="tech">Spring Cloud</span>
-                            <span class="tech">Envoy Proxy</span>
-                            <span class="tech">Istio</span>
-                            <span class="tech">Prometheus</span>
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500&h=300&fit=crop" alt="Analytics Pipeline">
+                    </div>
+                    <div class="project-content">
+                        <div class="project-category">Data Processing</div>
+                        <h3>Analytics Data Pipeline</h3>
+                        <p>High-throughput data processing system with Apache Kafka for real-time analytics. Processes millions of events daily with automated reporting and dashboard generation capabilities.</p>
+                        <div class="project-features">
+                            <span><i class="fas fa-check"></i> Stream Processing</span>
+                            <span><i class="fas fa-check"></i> Real-time Analytics</span>
+                            <span><i class="fas fa-check"></i> Auto Scaling</span>
+                            <span><i class="fas fa-check"></i> Data Visualization</span>
+                        </div>
+                        <div class="project-tech">
+                            <span class="tech-tag java">Java</span>
+                            <span class="tech-tag kafka">Apache Kafka</span>
+                            <span class="tech-tag elasticsearch">Elasticsearch</span>
+                            <span class="tech-tag docker">Docker</span>
+                            <span class="tech-tag kubernetes">Kubernetes</span>
                         </div>
                     </div>
                 </div>
@@ -1767,370 +469,223 @@
         </div>
     </section>
 
-    <!-- API Explorer -->
-    <!-- <section id="api-explorer" class="api-section">
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
         <div class="container">
             <div class="section-header">
-                <h2 class="section-title">
-                    <i class="fas fa-exchange-alt"></i>
-                    API Explorer
-                </h2>
-                <p class="section-subtitle">
-                    Interactive API documentation and testing environment
-                </p>
+                <h2>Professional Experience</h2>
+                <p class="section-subtitle">My journey in backend development</p>
             </div>
-            
-            <div class="api-explorer">
-                <div class="api-sidebar">
-                    <div class="api-search">
-                        <input type="text" placeholder="Search APIs..." class="search-input">
-                        <i class="fas fa-search"></i>
+            <div class="experience-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span>2022 - Present</span>
                     </div>
-                    
-                    <div class="api-collections">
-                        <div class="collection active">
-                            <div class="collection-header">
-                                <i class="fas fa-folder-open"></i>
-                                <span>User Management</span>
-                            </div>
-                            <div class="collection-endpoints">
-                                <div class="endpoint get active" data-endpoint="get-users">
-                                    <span class="method">GET</span>
-                                    <span class="path">/api/users</span>
+                    <div class="timeline-content">
+                        <div class="company-logo">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="experience-details">
+                            <h3>Senior Backend Developer</h3>
+                            <h4>Tech Solutions Inc.</h4>
+                            <p class="experience-description">
+                                Led the development of microservices architecture serving 100K+ daily active users. 
+                                Improved API response time by 40% through optimization and caching strategies. 
+                                Mentored junior developers and established coding standards.
+                            </p>
+                            <div class="achievements">
+                                <div class="achievement-item">
+                                    <i class="fas fa-rocket"></i>
+                                    <span>Designed and implemented RESTful APIs using Java Spring Boot</span>
                                 </div>
-                                <div class="endpoint post" data-endpoint="create-user">
-                                    <span class="method">POST</span>
-                                    <span class="path">/api/users</span>
+                                <div class="achievement-item">
+                                    <i class="fas fa-database"></i>
+                                    <span>Optimized PostgreSQL queries reducing response time by 60%</span>
                                 </div>
-                                <div class="endpoint put" data-endpoint="update-user">
-                                    <span class="method">PUT</span>
-                                    <span class="path">/api/users/{id}</span>
+                                <div class="achievement-item">
+                                    <i class="fas fa-cloud"></i>
+                                    <span>Deployed applications on AWS using Docker and Kubernetes</span>
                                 </div>
-                                <div class="endpoint delete" data-endpoint="delete-user">
-                                    <span class="method">DELETE</span>
-                                    <span class="path">/api/users/{id}</span>
+                                <div class="achievement-item">
+                                    <i class="fas fa-users"></i>
+                                    <span>Led a team of 3 developers in agile development practices</span>
                                 </div>
                             </div>
                         </div>
-                        
-                        <div class="collection">
-                            <div class="collection-header">
-                                <i class="fas fa-folder"></i>
-                                <span>E-commerce</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span>2021 - 2022</span>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="company-logo">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="experience-details">
+                            <h3>Backend Developer</h3>
+                            <h4>Digital Innovations Ltd.</h4>
+                            <p class="experience-description">
+                                Developed scalable Node.js applications and maintained legacy Java systems. 
+                                Collaborated with front-end teams to deliver full-stack solutions and 
+                                implemented robust authentication systems.
+                            </p>
+                            <div class="achievements">
+                                <div class="achievement-item">
+                                    <i class="fas fa-code"></i>
+                                    <span>Built real-time features using WebSockets and Node.js</span>
+                                </div>
+                                <div class="achievement-item">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Implemented JWT authentication and authorization systems</span>
+                                </div>
+                                <div class="achievement-item">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Optimized database queries improving performance by 35%</span>
+                                </div>
                             </div>
                         </div>
-                        
-                        <div class="collection">
-                            <div class="collection-header">
-                                <i class="fas fa-folder"></i>
-                                <span>Analytics</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">
+                        <span>2020 - 2021</span>
+                    </div>
+                    <div class="timeline-content">
+                        <div class="company-logo">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <div class="experience-details">
+                            <h3>Junior Backend Developer</h3>
+                            <h4>StartupTech Co.</h4>
+                            <p class="experience-description">
+                                Started my professional journey developing REST APIs and database integrations. 
+                                Gained hands-on experience with Java Spring framework and learned best practices 
+                                for scalable backend development.
+                            </p>
+                            <div class="achievements">
+                                <div class="achievement-item">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>Learned Spring Boot framework and built first production APIs</span>
+                                </div>
+                                <div class="achievement-item">
+                                    <i class="fas fa-database"></i>
+                                    <span>Designed database schemas for multiple application modules</span>
+                                </div>
+                                <div class="achievement-item">
+                                    <i class="fas fa-bug"></i>
+                                    <span>Implemented comprehensive error handling and logging systems</span>
+                                </div>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p class="section-subtitle">Let's discuss your next backend project</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>your.email@example.com</p>
+                            <a href="mailto:your.email@example.com">Send Message</a>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>LinkedIn</h4>
+                            <p>Connect with me professionally</p>
+                            <a href="https://linkedin.com/in/yourprofile" target="_blank">View Profile</a>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>GitHub</h4>
+                            <p>Check out my code repositories</p>
+                            <a href="https://github.com/yourusername" target="_blank">View Projects</a>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Location</h4>
+                            <p>Your City, Country</p>
+                            <span>Available for remote work</span>
                         </div>
                     </div>
                 </div>
                 
-                <div class="api-main">
-                    <div class="api-doc" id="api-doc">
-                        <div class="endpoint-header">
-                            <div class="endpoint-method get">GET</div>
-                            <div class="endpoint-path">/api/users</div>
-                            <div class="endpoint-description">Retrieve all users</div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" required>
+                            <label for="name">Your Name</label>
                         </div>
-                        
-                        <div class="api-tabs">
-                            <button class="tab-btn active" data-tab="params">Parameters</button>
-                            <button class="tab-btn" data-tab="headers">Headers</button>
-                            <button class="tab-btn" data-tab="body">Body</button>
-                            <button class="tab-btn" data-tab="response">Response</button>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" required>
+                            <label for="email">Your Email</label>
                         </div>
-                        
-                        <div class="api-content">
-                            <div class="tab-content active" id="params-tab">
-                                <div class="param-group">
-                                    <h4>Query Parameters</h4>
-                                    <div class="param-item">
-                                        <div class="param-info">
-                                            <span class="param-name">limit</span>
-                                            <span class="param-type">integer</span>
-                                            <span class="param-required">optional</span>
-                                        </div>
-                                        <input type="text" class="param-input" placeholder="10" value="10">
-                                        <p class="param-desc">Number of users to return (max 100)</p>
-                                    </div>
-                                    <div class="param-item">
-                                        <div class="param-info">
-                                            <span class="param-name">offset</span>
-                                            <span class="param-type">integer</span>
-                                            <span class="param-required">optional</span>
-                                        </div>
-                                        <input type="text" class="param-input" placeholder="0" value="0">
-                                        <p class="param-desc">Number of users to skip</p>
-                                    </div>
-                                </div>
-                            </div>
-                            
-                            <div class="tab-content" id="headers-tab">
-                                <div class="header-item">
-                                    <input type="text" placeholder="Header name" class="header-key">
-                                    <input type="text" placeholder="Header value" class="header-value">
-                                    <button class="remove-header"><i class="fas fa-times"></i></button>
-                                </div>
-                            </div>
-                            
-                            <div class="tab-content" id="body-tab">
-                                <textarea class="request-body" placeholder="Request body (JSON)"></textarea>
-                            </div>
-                            
-                            <div class="tab-content" id="response-tab">
-                                <div class="response-example">
-                                    <h4>Example Response (200 OK)</h4>
-                                    <pre class="code-block"><code class="language-json">{
-  "data": [
-    {
-      "id": 1,
-      "name": "John Doe",
-      "email": "john@example.com",
-      "created_at": "2024-01-15T10:30:00Z"
-    }
-  ],
-  "meta": {
-    "total": 150,
-    "limit": 10,
-    "offset": 0
-  }
-}</code></pre>
-                                </div>
-                            </div>
+                        <div class="form-group">
+                            <input type="text" id="subject" name="subject" required>
+                            <label for="subject">Subject</label>
                         </div>
-                        
-                        <div class="api-actions">
-                            <button class="btn btn-primary" onclick="testAPI()">
-                                <i class="fas fa-play"></i>
-                                Test API
-                            </button>
-                            <button class="btn btn-secondary" onclick="generateCode()">
-                                <i class="fas fa-code"></i>
-                                Generate Code
-                            </button>
+                        <div class="form-group">
+                            <textarea id="message" name="message" required></textarea>
+                            <label for="message">Your Message</label>
                         </div>
-                    </div>
-                    
-                    <div class="api-response" id="api-response" style="display: none;">
-                        <div class="response-header">
-                            <h4>Response</h4>
-                            <div class="response-status">
-                                <span class="status-code">200</span>
-                                <span class="status-text">OK</span>
-                                <span class="response-time">142ms</span>
-                            </div>
-                        </div>
-                        <div class="response-body">
-                            <pre class="response-code"><code class="language-json"></code></pre>
-                        </div>
-                    </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
-    </section> -->
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">
-                    <i class="fas fa-terminal"></i>
-                    Initialize Contact
-                </h2>
-                <p class="section-subtitle">
-                    Ready to build something amazing together? Let's connect.
-                </p>
-            </div>
-
-            <div class="contact-container">
-                <div class="contact-terminal">
-                    <div class="terminal-window">
-                        <div class="terminal-header">
-                            <div class="terminal-controls">
-                                <span class="control close"></span>
-                                <span class="control minimize"></span>
-                                <span class="control maximize"></span>
-                            </div>
-                            <div class="terminal-title">contact-form.sh</div>
-                        </div>
-
-                        <div class="terminal-body">
-                            <form class="contact-form" id="contact-form">
-                                <div class="form-line">
-                                    <span class="prompt">$</span>
-                                    <span class="command">const sender = {</span>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="form-label"> name:</label>
-                                    <input type="text" class="form-input terminal-input" name="name" required>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="form-label"> email:</label>
-                                    <input type="email" class="form-input terminal-input" name="email" required>
-                                </div>
-
-                                <div class="form-group">
-                                    <label class="form-label"> subject:</label>
-                                    <input type="text" class="form-input terminal-input" name="subject" required>
-                                </div>
-
-                                <div class="form-line">
-                                    <span class="command">}</span>
-                                </div>
-
-                                <div class="form-line">
-                                    <span class="command">const message = `</span>
-                                </div>
-
-                                <div class="form-group">
-                                    <textarea class="form-input terminal-textarea" name="message" rows="5"
-                                        required></textarea>
-                                </div>
-
-                                <div class="form-line">
-                                    <span class="command">`</span>
-                                </div>
-
-                                <div class="form-line">
-                                    <span class="prompt">$</span>
-                                    <button type="submit" class="terminal-submit">
-                                        await sendMessage(sender, message)
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="contact-info">
-                    <div class="info-card">
-                        <div class="info-header">
-                            <i class="fas fa-address-card"></i>
-                            <h3>Contact Information</h3>
-                        </div>
-                        <div class="info-content">
-                            <div class="info-item">
-                                <i class="fas fa-envelope"></i>
-                                <span>your.email@example.com</span>
-                            </div>
-                            <div class="info-item">
-                                <i class="fab fa-linkedin"></i>
-                                <span>linkedin.com/in/yourprofile</span>
-                            </div>
-                            <div class="info-item">
-                                <i class="fab fa-github"></i>
-                                <span>github.com/yourusername</span>
-                            </div>
-                            <div class="info-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Your Location</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="info-card">
-                        <div class="info-header">
-                            <i class="fas fa-clock"></i>
-                            <h3>Response Time</h3>
-                        </div>
-                        <div class="info-content">
-                            <div class="response-stats">
-                                <div class="stat">
-                                    <div class="stat-value">
-                                        < 24h</div>
-                                            <div class="stat-label">Average Response</div>
-                                    </div>
-                                    <div class="stat">
-                                        <div class="stat-value">100%</div>
-                                        <div class="stat-label">Response Rate</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="info-card">
-                            <div class="info-header">
-                                <i class="fas fa-download"></i>
-                                <h3>Resources</h3>
-                            </div>
-                            <div class="info-content">
-                                <a href="/resume.pdf" class="resource-link" target="_blank">
-                                    <i class="fas fa-file-pdf"></i>
-                                    <span>Download Resume</span>
-                                </a>
-                                <a href="/portfolio.pdf" class="resource-link" target="_blank">
-                                    <i class="fas fa-folder"></i>
-                                    <span>Portfolio PDF</span>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="brand-icon">
-                        <i class="fas fa-terminal"></i>
-                    </div>
-                    <div class="brand-info">
-                        <h3>Backend Developer</h3>
-                        <p>Building scalable systems since 2020</p>
-                    </div>
+                <div class="footer-text">
+                    <p>&copy; 2024 Your Name. All rights reserved.</p>
+                    <p>Built with passion for backend development</p>
                 </div>
-
-                <div class="footer-links">
-                    <div class="link-group">
-                        <h4>Quick Links</h4>
-                        <a href="#home">Home</a>
-                        <a href="#skills">Skills</a>
-                        <a href="#projects">Projects</a>
-                        <a href="#contact">Contact</a>
-                    </div>
-
-                    <div class="link-group">
-                        <h4>Projects</h4>
-                        <a href="#" target="_blank">E-commerce Platform</a>
-                        <a href="#" target="_blank">Analytics Engine</a>
-                        <a href="#" target="_blank">API Gateway</a>
-                    </div>
-
-                    <div class="link-group">
-                        <h4>Connect</h4>
-                        <a href="mailto:your.email@example.com">Email</a>
-                        <a href="#" target="_blank">LinkedIn</a>
-                        <a href="#" target="_blank">GitHub</a>
-                        <a href="#" target="_blank">Twitter</a>
-                    </div>
+                <div class="footer-social">
+                    <a href="https://github.com/yourusername" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com/in/yourprofile" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    <a href="mailto:your.email@example.com"><i class="fas fa-envelope"></i></a>
+                    <a href="https://twitter.com/yourusername" target="_blank"><i class="fab fa-twitter"></i></a>
                 </div>
             </div>
-
             <div class="footer-bottom">
-                <div class="footer-text">
-                    <p>&copy; 2024 Backend Developer Portfolio. Built with passion for backend engineering.</p>
-                </div>
-                <div class="footer-tech">
-                    <span>Built with HTML5, CSS3, JavaScript & Three.js</span>
-                </div>
+                <p>Made with <i class="fas fa-heart"></i> using HTML, CSS, and JavaScript</p>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/terminal.js"></script>
-    <script src="assets/js/api-explorer.js"></script>
-    <script src="assets/js/3d-visualization.js"></script>
+    <script src="script.js"></script>
 </body>
-
 </html>
