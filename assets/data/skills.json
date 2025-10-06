@@ -1,0 +1,17 @@
+{
+  "programmingLanguages": [
+    { "name": "Java", "level": 95, "experience": "5+ years" },
+    { "name": "Node.js", "level": 88, "experience": "4+ years" },
+    { "name": "Python", "level": 75, "experience": "3+ years" }
+  ],
+  "databases": [
+    { "name": "PostgreSQL", "proficiency": "Expert" },
+    { "name": "MySQL", "proficiency": "Advanced" },
+    { "name": "MongoDB", "proficiency": "Expert" },
+    { "name": "Redis", "proficiency": "Advanced" }
+  ],
+  "cloud": [
+    { "name": "AWS", "services": ["EC2", "RDS", "Lambda", "S3", "EKS"] },
+    { "name": "Docker & Kubernetes", "services": ["Containerization", "Orchestration"] }
+  ]
+}

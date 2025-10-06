@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ecommerce",
+    "name": "E-Commerce Microservices API",
+    "description": "Scalable microservices architecture built with Spring Boot, handling 100K+ daily transactions.",
+    "categories": ["java", "microservices"],
+    "status": "production",
+    "demoUrl": "https://api-demo.yoursite.com",
+    "codeUrl": "https://github.com/yourname/ecommerce-platform",
+    "metrics": {
+      "users": 100000,
+      "services": 12,
+      "dataTB": 5
+    },
+    "technologies": ["Java", "Spring Boot", "PostgreSQL", "Redis", "Kafka", "Docker"]
+  },
+  {
+    "id": "analytics",
+    "name": "Real-time Analytics Engine",
+    "description": "High throughput analytics platform processing millions of events per second with real-time ML insights.",
+    "categories": ["nodejs", "database"],
+    "status": "production",
+    "demoUrl": "https://analytics-demo.yoursite.com",
+    "codeUrl": "https://github.com/yourname/analytics-platform",
+    "metrics": {
+      "eventsPerSec": 1000000,
+      "latencyMs": 100,
+      "mlEnabled": true
+    },
+    "technologies": ["Node.js", "Apache Kafka", "ClickHouse", "Redis", "WebSocket"]
+  }
+]

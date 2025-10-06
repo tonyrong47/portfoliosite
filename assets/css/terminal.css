@@ -1,0 +1,375 @@
+/* terminal.css - Clear Command vs Result Color Differentiation */
+
+.terminal-section {
+    padding: 6rem 0;
+    background: var(--bg-secondary);
+    position: relative;
+}
+
+.terminal-container {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.full-terminal {
+    height: 600px;
+    background: var(--bg-tertiary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-lg);
+}
+
+.terminal-menu {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+.terminal-btn {
+    padding: 0.25rem 0.75rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.terminal-btn:hover {
+    background: var(--accent-primary);
+    color: white;
+}
+
+#terminal-output {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-primary);
+    background: rgba(10, 14, 20, 0.95);
+}
+
+/* USER COMMANDS - What you type (should be WHITE and BOLD) */
+#terminal-output div:contains("$ help"),
+#terminal-output div:contains("$ skills"),
+#terminal-output div:contains("$ projects"),
+#terminal-output div:contains("$ experience"),
+#terminal-output div:contains("$ contact"),
+#terminal-output div:contains("$ resume"),
+#terminal-output div:contains("$ clear"),
+#terminal-output div:contains("$ skill") {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    margin-bottom: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.25rem 0.5rem;
+    border-left: 3px solid var(--accent-primary);
+}
+
+/* COMMAND RESULTS/OUTPUT - Response text (should be CYAN/GREEN) */
+#terminal-output div:not(:contains("$")) {
+    color: #4dd0e1 !important; /* Bright cyan for results */
+    font-weight: 400 !important;
+    margin-bottom: 0.3rem;
+    margin-left: 1rem;
+}
+
+/* Error messages (Command not found, etc.) */
+#terminal-output div:contains("Command not found"),
+#terminal-output div:contains("Type 'help'") {
+    color: #ff6b6b !important; /* Red for errors */
+    font-weight: 500 !important;
+    margin-left: 1rem;
+    background: rgba(255, 107, 107, 0.1);
+    padding: 0.25rem 0.5rem;
+    border-left: 2px solid #ff6b6b;
+}
+
+/* Help command results */
+#terminal-output div:contains("help - List available commands"),
+#terminal-output div:contains("skills - Show skills"),
+#terminal-output div:contains("projects - Show project list"),
+#terminal-output div:contains("experience - Show work experience"),
+#terminal-output div:contains("contact - Show contact details"),
+#terminal-output div:contains("resume - Download resume PDF"),
+#terminal-output div:contains("clear - Clear the terminal") {
+    color: #81c784 !important; /* Green for help items */
+    margin-left: 1rem;
+    padding: 0.1rem 0;
+}
+
+/* Skills output */
+#terminal-output div:contains("Java - Expert"),
+#terminal-output div:contains("Node.js - Advanced"),
+#terminal-output div:contains("Databases:"),
+#terminal-output div:contains("Cloud:"),
+#terminal-output div:contains("CI/CD, Microservices") {
+    color: #ffeb3b !important; /* Yellow for skills */
+    margin-left: 1rem;
+    font-weight: 500;
+}
+
+/* Projects output */
+#terminal-output div:contains("E-Commerce"),
+#terminal-output div:contains("Analytics"),
+#terminal-output div:contains("API Platform") {
+    color: #ff9800 !important; /* Orange for projects */
+    margin-left: 1rem;
+}
+
+/* Experience output */
+#terminal-output div:contains("Senior Backend Developer"),
+#terminal-output div:contains("Backend Developer"),
+#terminal-output div:contains("Junior Backend Developer") {
+    color: #e91e63 !important; /* Pink for experience */
+    margin-left: 1rem;
+}
+
+/* Contact output */
+#terminal-output div:contains("Email:"),
+#terminal-output div:contains("LinkedIn:"),
+#terminal-output div:contains("GitHub:") {
+    color: #00bcd4 !important; /* Cyan for contact */
+    margin-left: 1rem;
+}
+
+/* Alternative approach using classes (if you can modify the JavaScript) */
+.user-command {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    margin-bottom: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.25rem 0.5rem;
+    border-left: 3px solid var(--accent-primary);
+}
+
+.command-result {
+    color: #4dd0e1 !important;
+    margin-left: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+.help-result {
+    color: #81c784 !important;
+    margin-left: 1rem;
+}
+
+.skills-result {
+    color: #ffeb3b !important;
+    margin-left: 1rem;
+    font-weight: 500;
+}
+
+.projects-result {
+    color: #ff9800 !important;
+    margin-left: 1rem;
+}
+
+.experience-result {
+    color: #e91e63 !important;
+    margin-left: 1rem;
+}
+
+.contact-result {
+    color: #00bcd4 !important;
+    margin-left: 1rem;
+}
+
+.error-result {
+    color: #ff6b6b !important;
+    margin-left: 1rem;
+    background: rgba(255, 107, 107, 0.1);
+    padding: 0.25rem 0.5rem;
+    border-left: 2px solid #ff6b6b;
+}
+
+.terminal-input-container {
+    padding: 1rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--bg-secondary);
+}
+
+.terminal-prompt {
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-weight: 600;
+}
+
+.terminal-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+}
+
+.terminal-input::placeholder {
+    color: var(--text-secondary);
+}
+
+/* ASCII Art */
+.ascii-art {
+    color: var(--accent-primary);
+    font-size: 0.7rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.welcome-message {
+    margin-bottom: 2rem;
+}
+
+.welcome-text p {
+    color: var(--accent-primary);
+    margin-bottom: 0.5rem;
+}
+
+.highlight {
+    color: #ffffff;
+    font-weight: 600;
+    background: var(--accent-primary);
+    padding: 0.1rem 0.3rem;
+    border-radius: 3px;
+}
+
+/* Terminal Sidebar */
+.terminal-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sidebar-section {
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.sidebar-section h3 {
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.quick-commands {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.quick-cmd {
+    padding: 0.5rem 1rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-align: left;
+}
+
+.quick-cmd:hover {
+    background: var(--accent-primary);
+    color: white;
+    border-color: var(--accent-primary);
+}
+
+.system-status {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.status-label {
+    color: var(--text-secondary);
+}
+
+.status-value {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.status-value.online {
+    color: var(--success-color);
+}
+
+/* Scrollbar styling */
+#terminal-output::-webkit-scrollbar {
+    width: 8px;
+}
+
+#terminal-output::-webkit-scrollbar-track {
+    background: var(--bg-tertiary);
+}
+
+#terminal-output::-webkit-scrollbar-thumb {
+    background: var(--accent-primary);
+    border-radius: 4px;
+}
+
+#terminal-output::-webkit-scrollbar-thumb:hover {
+    background: #4dd0e1;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .terminal-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .terminal-sidebar {
+        order: -1;
+    }
+    
+    .sidebar-section {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .full-terminal {
+        height: 400px;
+    }
+    
+    .quick-commands {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+    
+    #terminal-output {
+        font-size: 0.85rem;
+        padding: 0.75rem;
+    }
+    
+    .terminal-input {
+        font-size: 0.8rem;
+    }
+}

@@ -1,2 +1,0 @@
-# portfoliosite
-this repo containportfolio
